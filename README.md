@@ -1,6 +1,9 @@
 # AI World Projects
 
 Hands-on AI projects for students, from the **AI Sunday: AI Engineer Projects Challenge**.
+
+<img width="874" height="595" alt="image" src="https://github.com/user-attachments/assets/28cf81a1-e523-4932-9b9c-8e2ffcc195a2" />
+
 Each project has working Python code and a step-by-step project book in PDF.
 
 | # | Project | Level | Stack | Status |
