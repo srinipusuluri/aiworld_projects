@@ -8,7 +8,7 @@ Each project has working Python code and a step-by-step project book in PDF.
 | 1 | [Smart Movie Recommender](01_movie_recommender/) | Beginner | Python, scikit-learn, Streamlit | Available: [code](01_movie_recommender/) · [book (PDF, 38 pages)](01_movie_recommender/AI_Sunday_Project01_Smart_Movie_Recommender.pdf) |
 | 2 | [Digit Classifier with Neural Network](02_digit_classifier/) | Beginner | Python, TensorFlow/Keras | Available: [code](02_digit_classifier/) · [book (PDF, 38 pages)](02_digit_classifier/AI_Sunday_Project02_Digit_Classifier.pdf) |
 | 3 | [AI Chatbot (LLM Powered)](03_ai_chatbot/) | Intermediate | LangChain, Ollama, Claude / OpenAI / Gemini, Streamlit | Available: [code](03_ai_chatbot/) · [book (PDF, 33 pages)](03_ai_chatbot/AI_Sunday_Project03_AI_Chatbot.pdf) |
-| 4 | RAG Knowledge Assistant | Intermediate | LangChain, Chroma / FAISS | Planned |
+| 4 | [RAG Knowledge Assistant](04_rag_assistant/) | Intermediate | LangChain, FAISS / Chroma, Ollama, Claude / OpenAI, Streamlit | Available: [code](04_rag_assistant/) · [book (PDF, 32 pages)](04_rag_assistant/AI_Sunday_Project04_RAG_Assistant.pdf) |
 | 5 | Document Summarizer & Q&A | Intermediate | OpenAI / Gemini, LangChain | Planned |
 | 6 | OCR Invoice Extractor | Intermediate | OpenAI Vision, pytesseract | Planned |
 | 7 | Image Classifier (Computer Vision) | Intermediate | PyTorch, CNN | Planned |
