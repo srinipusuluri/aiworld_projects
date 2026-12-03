@@ -1,0 +1,15 @@
+Robotics Team Meeting Minutes - 12 November 2026 (an invented team)
+
+Present: Lena (captain), Omar, Wei, Sofia, Mr. Brandt. Absent: Kai.
+
+1. Competition date. The regional contest has moved from 6 February to 20 February. Registration closes on 15 January and costs 120 dollars per team. Mr. Brandt will ask the school to pay.
+
+2. Robot arm. Omar showed the new gripper. It lifts a 300 gram block but drops it when turning quickly. Wei suggested rubber pads. Decision: Omar and Wei will fit pads and test again by 26 November.
+
+3. Programming. Sofia reported that the line-following code works on the practice mat but fails under the bright lights in the gym. She will add a calibration step by 3 December.
+
+4. Budget. The team has 415 dollars left. Two new batteries (96 dollars) were approved. A request for a second camera (210 dollars) was postponed until after registration is paid.
+
+5. Safety. A battery was left charging overnight. This must not happen again. Lena will put a checklist by the charging shelf.
+
+Next meeting: 26 November at 3:30 pm in the workshop.

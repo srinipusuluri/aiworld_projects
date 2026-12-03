@@ -1,0 +1,25 @@
+{
+ "facts": [
+  ["founded 2014", "2014"],
+  ["62 plots", "\\b62\\b"],
+  ["148 members", "\\b148\\b"],
+  ["new coordinator", "Marta|Lindqvist"],
+  ["harvest 2,340 kg", "\\b2340\\b"],
+  ["610 kg donated", "\\b610\\b"],
+  ["income 18,450", "\\b18450\\b"],
+  ["spending 16,920", "\\b16920\\b"],
+  ["city grant 6,000", "\\b6000\\b"],
+  ["fee rises to 52", "\\b52\\b"],
+  ["tanks hold 12,000 L", "\\b12000\\b"],
+  ["water use down 28%", "\\b28\\s?(%|per ?cent)"],
+  ["4.8 t compost", "\\b4\\.8\\b"],
+  ["lead in north corner", "\\blead (above|level|contamina|in the|was)|\\blead\\b.{0,40}(soil|limit)|soil.{0,60}\\blead\\b"],
+  ["squash vine borer", "borer|(third|1/3).{0,30}squash"],
+  ["shed theft in March", "theft|broke|break-?in|stole|burgl"],
+  ["3,115 volunteer hours", "\\b3115\\b"],
+  ["420 school children", "\\b420\\b"],
+  ["37 on waiting list", "\\b37\\b"],
+  ["paths done by June", "path.{0,120}\\bJune\\b|\\bJune\\b.{0,120}path"]
+ ],
+ "reference": "Riverbend Community Garden, founded in 2014, had 62 plots and 148 members. Marta Lindqvist takes over as coordinator. The recorded harvest was 2,340 kilograms and 610 kilograms went to the Eastside Food Pantry. Income was 18,450 dollars including a 6,000 dollar city grant, and spending was 16,920 dollars. The plot fee rises to 52 dollars in 2027. Three rainwater tanks holding 12,000 litres helped cut mains water use by 28 percent. About 4.8 tonnes of waste became compost. Lead was found in the north corner soil and raised beds were built. The squash vine borer destroyed a third of the squash and a March break-in cost 780 dollars in tools. Volunteers gave 3,115 hours, 420 children visited and 37 households are waiting for plots. Plans include a pollinator strip, wider paths by June and a fourth tank."
+}
