@@ -6,7 +6,7 @@ Each project has working Python code and a step-by-step project book in PDF.
 | # | Project | Level | Stack | Status |
 |---|---------|-------|-------|--------|
 | 1 | [Smart Movie Recommender](01_movie_recommender/) | Beginner | Python, scikit-learn, Streamlit | Available: [code](01_movie_recommender/) · [book (PDF, 38 pages)](01_movie_recommender/AI_Sunday_Project01_Smart_Movie_Recommender.pdf) |
-| 2 | Digit Classifier with Neural Network | Beginner | Python, TensorFlow/Keras | Planned |
+| 2 | [Digit Classifier with Neural Network](02_digit_classifier/) | Beginner | Python, TensorFlow/Keras | Available: [code](02_digit_classifier/) · [book (PDF, 38 pages)](02_digit_classifier/AI_Sunday_Project02_Digit_Classifier.pdf) |
 | 3 | AI Chatbot (LLM Powered) | Intermediate | OpenAI / Claude / Gemini, LangChain | Planned |
 | 4 | RAG Knowledge Assistant | Intermediate | LangChain, Chroma / FAISS | Planned |
 | 5 | Document Summarizer & Q&A | Intermediate | OpenAI / Gemini, LangChain | Planned |
@@ -17,6 +17,8 @@ Each project has working Python code and a step-by-step project book in PDF.
 | 10 | Capstone: AI for Good | Advanced | Your choice | Planned |
 
 ## Quick start
+
+Each project folder has its own README. For Project 1:
 
 ```bash
 git clone https://github.com/srinipusuluri/aiworld_projects.git
