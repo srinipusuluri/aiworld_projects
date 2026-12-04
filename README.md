@@ -19,6 +19,10 @@ Each project has working Python code and a step-by-step project book in PDF.
 | 9 | Mini LLM (Fine-Tuning) | Advanced | Hugging Face, LoRA | Planned |
 | 10 | Capstone: AI for Good | Advanced | Your choice | Planned |
 
+## Interview preparation
+
+[AI Developer Interview Playbook](interview_playbook/): 127 questions with model answers on Projects 1–5, from Python to LLM internals and deployment.
+
 ## Quick start
 
 Each project folder has its own README. For Project 1:
