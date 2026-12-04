@@ -10,6 +10,7 @@ import base64
 import binascii
 import io
 import json
+import logging
 import os
 import time
 from pathlib import Path
@@ -75,10 +76,14 @@ def predict(event):
     except ValueError as error:
         return reply(400, {"error": str(error)})
     began = time.perf_counter()
-    small = to_mnist(picture)
-    if small is None:
-        return reply(200, {"blank": True})
-    p = PREDICT(small)
+    try:
+        small = to_mnist(picture)
+        if small is None:
+            return reply(200, {"blank": True})
+        p = PREDICT(small)
+    except Exception:               # log the details, tell the caller little
+        logging.exception("prediction failed")
+        return reply(500, {"error": "Could not read that picture"})
     digit = int(p.argmax())
     return reply(200, {
         "digit": digit,

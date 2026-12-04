@@ -18,4 +18,7 @@ def read_digit(url, path):
 
 if __name__ == "__main__":
     answer = read_digit(sys.argv[1], sys.argv[2])
-    print(f"digit {answer['digit']} with confidence {answer['confidence']:.1%}")
+    if answer.get("blank"):
+        print("the picture looks blank")
+    else:
+        print(f"digit {answer['digit']} with confidence {answer['confidence']:.1%}")

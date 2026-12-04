@@ -71,6 +71,13 @@ class HandlerTest(unittest.TestCase):
         huge = png(Image.new("L", (3000, 3000), 0))
         self.assertEqual(call("POST", "/predict", json.dumps({"image": huge}))[0], 400)
 
+    def test_very_thin_picture(self):
+        thin = Image.new("L", (3, 100000), 0)
+        thin.putpixel((1, 0), 255)
+        thin.putpixel((1, 99999), 255)
+        status, body = call("POST", "/predict", json.dumps({"image": png(thin)}))
+        self.assertEqual((status, body.get("blank")), (200, True))
+
     def test_preflight_and_unknown(self):
         self.assertEqual(call("OPTIONS", "/predict")[0], 204)
         self.assertEqual(call("GET", "/nothing")[0], 404)

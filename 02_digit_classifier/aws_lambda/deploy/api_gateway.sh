@@ -16,8 +16,11 @@ fi
 # At most 5 requests a second, with short bursts of 10.
 aws apigatewayv2 update-stage --api-id "$ID" --stage-name '$default' \
   --default-route-settings ThrottlingBurstLimit=10,ThrottlingRateLimit=5 >/dev/null
-aws lambda add-permission --function-name "$TARGET" --statement-id api-gateway \
-  --action lambda:InvokeFunction --principal apigateway.amazonaws.com \
-  --source-arn "arn:aws:execute-api:$AWS_REGION:$ACCOUNT:$ID/*" >/dev/null 2>&1 || true
+if ! out=$(aws lambda add-permission --function-name "$TARGET" \
+     --statement-id "api-gateway-$ID" --action lambda:InvokeFunction \
+     --principal apigateway.amazonaws.com \
+     --source-arn "arn:aws:execute-api:$AWS_REGION:$ACCOUNT:$ID/*" 2>&1); then
+  grep -q ResourceConflictException <<<"$out" || { echo "$out" >&2; exit 1; }
+fi
 echo "API Gateway address: $(aws apigatewayv2 get-api --api-id "$ID" \
      --query ApiEndpoint --output text)/"

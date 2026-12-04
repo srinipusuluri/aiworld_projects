@@ -37,6 +37,8 @@ def to_mnist(picture):
 
     # 5. Place it so the 'centre of mass' of the ink is in the middle.
     total = small.sum()
+    if total == 0:  # the ink vanished when shrinking (extremely thin pictures)
+        return None
     cy = (small.sum(axis=1) * np.arange(small.shape[0])).sum() / total
     cx = (small.sum(axis=0) * np.arange(small.shape[1])).sum() / total
     top = int(np.clip(round(14 - cy), 0, 28 - small.shape[0]))

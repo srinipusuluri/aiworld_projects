@@ -16,7 +16,7 @@ Resources:
       ImageUri: !Ref ImageUri
       Architectures: [arm64]
       MemorySize: 2048
-      Timeout: 60
+      Timeout: 120
       FunctionUrlConfig:
         AuthType: NONE
 

@@ -15,7 +15,7 @@ def call(path, data=None):
         base + path, data=data, headers={"content-type": "application/json"})
     began = time.perf_counter()
     try:
-        with urllib.request.urlopen(request, timeout=90) as response:
+        with urllib.request.urlopen(request, timeout=130) as response:
             status, body = response.status, response.read()
     except urllib.error.HTTPError as error:
         status, body = error.code, error.read()
@@ -38,7 +38,10 @@ check("web page", status == 200 and b"<canvas" in body, f"{len(body)} bytes  [{m
 for digit in range(10):
     image = base64.b64encode((samples / f"digit_{digit}.png").read_bytes()).decode()
     status, body, ms = call("/predict", json.dumps({"image": image}).encode())
-    answer = json.loads(body)
+    try:
+        answer = json.loads(body)
+    except ValueError:
+        answer = {}
     check(f"digit {digit}", answer.get("digit") == digit,
           f"read {answer.get('digit')} ({answer.get('confidence', 0):.1%})  [{ms:.0f} ms]")
 status, body, ms = call("/predict", b"not json")

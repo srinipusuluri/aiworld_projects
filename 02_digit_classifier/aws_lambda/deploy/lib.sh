@@ -17,14 +17,22 @@ ensure_role() {
 
 exists() { aws lambda get-function --function-name "$1" >/dev/null 2>&1; }
 
-wait_ready() { aws lambda wait function-updated-v2 --function-name "$1"; }
+wait_ready() {   # a new function must become Active; an update must finish
+  aws lambda wait function-active-v2 --function-name "$1"
+  aws lambda wait function-updated-v2 --function-name "$1"
+}
 
 protect() {   # limit cost: log retention and a cap on parallel copies
   aws logs create-log-group --log-group-name "/aws/lambda/$1" 2>/dev/null || true
   aws logs put-retention-policy --log-group-name "/aws/lambda/$1" --retention-in-days 7
-  if ! aws lambda put-function-concurrency --function-name "$1" \
-       --reserved-concurrent-executions 5 >/dev/null 2>&1; then
-    echo "Note: could not reserve concurrency (small account quota)."
+  local out
+  if ! out=$(aws lambda put-function-concurrency --function-name "$1" \
+             --reserved-concurrent-executions 5 2>&1); then
+    if grep -q UnreservedConcurrentExecution <<<"$out"; then
+      echo "Note: could not reserve concurrency (small account quota)."
+    else
+      echo "$out" >&2; return 1
+    fi
   fi
 }
 

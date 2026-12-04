@@ -9,7 +9,7 @@ TensorFlow/Keras models, from the command line or a web page with a drawing pad.
 
 ## Deploy on AWS Lambda
 
-📗 **[AWS Lambda AI Deployment Simplified (PDF)](AWS_Lambda_AI_Deployment_Simplified_Pusuluri.pdf)**: Docker or zip, public
+📗 **[AWS Lambda AI Deployment Simplified (PDF)](https://github.com/srinipusuluri/ai_books/blob/main/AWS_Lambda_AI_Deployment_Simplified_Pusuluri.pdf)**: Docker or zip, public
 link, API Gateway, CloudFormation, websites, apps and Salesforce.
 Code and AWS configuration are in [aws_lambda/](aws_lambda/).
 

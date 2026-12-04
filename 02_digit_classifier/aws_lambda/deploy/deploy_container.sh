@@ -31,10 +31,18 @@ if exists "$FUNCTION"; then
 else
   aws lambda create-function --function-name "$FUNCTION" --package-type Image \
     --code ImageUri="$IMAGE" --role "$ROLE_ARN" --architectures arm64 \
-    --memory-size 2048 --timeout 60 >/dev/null
+    --memory-size 2048 --timeout 120 >/dev/null
 fi
+wait_ready "$FUNCTION"
+aws lambda update-function-configuration --function-name "$FUNCTION" --timeout 120 >/dev/null
 wait_ready "$FUNCTION"
 protect "$FUNCTION"
 
 echo "5. Public address"
 public_url "$FUNCTION"
+
+echo "6. Warm up (the first start of a new image can take over a minute)"
+for try in 1 2 3; do
+  curl -fsS --max-time 130 "${URL}health" && echo && break
+  echo "not ready yet (try $try)"; sleep 5
+done
