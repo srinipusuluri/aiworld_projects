@@ -39,3 +39,9 @@ streamlit run app.py
 ## Author
 
 Srinivasa Pusuluri. Educational material.
+
+---
+
+## 📬 Connect with me
+
+Suggestions, questions or job opportunities? Reach me on LinkedIn: **[Srinivasa Pusuluri](https://www.linkedin.com/in/pusulurisrinivasa/)**
