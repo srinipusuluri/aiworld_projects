@@ -1,0 +1,10 @@
+<template>
+    <lightning-card title="Digit Classifier (AWS Lambda)">
+        <div class="slds-p-horizontal_medium">
+            <canvas lwc:ref="pad" width="280" height="280"
+                    onpointerdown={start} onpointermove={move} onpointerup={stop}></canvas>
+            <p class="slds-m-vertical_small">{message}</p>
+            <lightning-button label="Clear" onclick={clear}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

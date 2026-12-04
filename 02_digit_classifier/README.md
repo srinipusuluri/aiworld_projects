@@ -7,6 +7,15 @@ TensorFlow/Keras models, from the command line or a web page with a drawing pad.
 
 <img src="docs/app_draw.png" alt="Web app reading a hand-drawn 3" width="600">
 
+## Deploy on AWS Lambda
+
+📗 **[AWS Lambda AI Deployment Simplified (PDF)](AWS_Lambda_AI_Deployment_Simplified_Pusuluri.pdf)**: Docker or zip, public
+link, API Gateway, CloudFormation, websites, apps and Salesforce.
+Code and AWS configuration are in [aws_lambda/](aws_lambda/).
+
+Live demo: <https://zoww65r6otnyt3sppuqs7beqda0hqjnn.lambda-url.us-east-2.on.aws/>
+(may be switched off later).
+
 ## Setup
 
     python3 -m venv .venv && source .venv/bin/activate

@@ -1,0 +1,34 @@
+# Option D: infrastructure as code. One file describes the whole deployment.
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Digit classifier on Lambda with a public URL
+
+Parameters:
+  ImageUri:
+    Type: String
+    Description: Image already pushed to ECR
+
+Resources:
+  DigitFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      ImageUri: !Ref ImageUri
+      Architectures: [arm64]
+      MemorySize: 2048
+      Timeout: 60
+      FunctionUrlConfig:
+        AuthType: NONE
+
+  # SAM adds the InvokeFunctionUrl permission; this is the second one.
+  PublicInvoke:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref DigitFunction
+      Action: lambda:InvokeFunction
+      Principal: "*"
+      InvokedViaFunctionUrl: true
+
+Outputs:
+  Url:
+    Value: !GetAtt DigitFunctionUrl.FunctionUrl

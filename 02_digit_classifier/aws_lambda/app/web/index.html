@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digit Classifier on AWS Lambda</title>
+<style>
+  body { font: 16px system-ui, sans-serif; margin: 0; background: #f1f5f9; color: #1f2937; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+  h1 { color: #0b1f3a; margin: 0 0 4px; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; }
+  canvas { background: black; border-radius: 12px; cursor: crosshair; touch-action: none; }
+  button, label.file { display: inline-block; margin: 8px 8px 0 0; padding: 8px 18px;
+    border-radius: 8px; border: 1px solid #94a3b8; background: white; cursor: pointer; font: inherit; }
+  #answer { font-size: 20px; font-weight: 600; min-height: 28px; }
+  .bar { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 3px 0; }
+  .bar i { display: block; height: 12px; background: #d97706; border-radius: 3px; }
+  #note { color: #64748b; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Digit Classifier</h1>
+  <div>Draw one digit (0 to 9). A neural network on AWS Lambda reads it.</div>
+  <div class="row">
+    <div>
+      <canvas id="pad" width="280" height="280" aria-label="Drawing pad"></canvas><br>
+      <button id="clear" type="button">Clear</button>
+      <label class="file">Upload picture<input id="file" type="file" accept="image/png,image/jpeg" hidden></label>
+    </div>
+    <div style="flex:1; min-width:240px">
+      <div id="answer" aria-live="polite">Draw something.</div>
+      <div id="bars"></div>
+      <p id="note">The first request after a quiet period can take several seconds.</p>
+    </div>
+  </div>
+</main>
+<script>
+  const pad = document.getElementById("pad"), pen = pad.getContext("2d")
+  const answer = document.getElementById("answer"), bars = document.getElementById("bars")
+  const note = document.getElementById("note")
+  let drawing = false, latest = 0
+
+  function reset() {
+    pen.fillStyle = "black"; pen.fillRect(0, 0, 280, 280)
+    pen.lineWidth = 20; pen.lineCap = pen.lineJoin = "round"; pen.strokeStyle = "white"
+  }
+  reset()
+
+  pad.onpointerdown = e => {
+    drawing = true; pad.setPointerCapture(e.pointerId)
+    pen.beginPath(); pen.moveTo(e.offsetX, e.offsetY); pen.lineTo(e.offsetX, e.offsetY); pen.stroke()
+  }
+  pad.onpointermove = e => { if (drawing) { pen.lineTo(e.offsetX, e.offsetY); pen.stroke() } }
+  pad.onpointerup = () => { drawing = false; send(pad.toDataURL("image/png")) }
+  pad.onpointercancel = () => { drawing = false }
+  document.getElementById("clear").onclick = () => {
+    latest++; reset(); answer.textContent = "Draw something."; bars.replaceChildren()
+  }
+  document.getElementById("file").onchange = e => {
+    const file = e.target.files[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = () => send(reader.result)
+    reader.readAsDataURL(file)
+    e.target.value = ""
+  }
+
+  async function send(image) {
+    const ticket = ++latest
+    answer.textContent = "Reading..."
+    try {
+      // relative address: the same file works behind any host name
+      const response = await fetch("predict", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ image })
+      })
+      const data = await response.json()
+      if (ticket !== latest) return          // a newer drawing is on its way
+      if (!response.ok) throw new Error(data.error || data.message || response.status)
+      show(data)
+    } catch (error) {
+      if (ticket === latest) answer.textContent = "Error: " + error.message
+    }
+  }
+
+  function show(data) {
+    bars.replaceChildren()
+    if (data.blank) { answer.textContent = "That picture looks blank."; return }
+    const percent = (data.confidence * 100).toFixed(1) + "%"
+    answer.textContent = data.sure ? `I read a ${data.digit} (${percent})`
+                                   : `Maybe a ${data.digit}, not sure (${percent})`
+    data.probabilities.forEach((p, digit) => {
+      const row = document.createElement("div"); row.className = "bar"
+      const name = document.createElement("span"); name.textContent = digit
+      const fill = document.createElement("i"); fill.style.width = Math.max(2, p * 200) + "px"
+      const value = document.createElement("span"); value.textContent = (p * 100).toFixed(1) + "%"
+      row.append(name, fill, value); bars.append(row)
+    })
+    note.textContent = `Model time on the server: ${data.milliseconds} ms`
+  }
+</script>
+</body>
+</html>
